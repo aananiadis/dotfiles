@@ -7,11 +7,7 @@
       stderr: true
       quiet: true
 
-- clean: ['~', '~/.oh-my-zsh/custom/']
-
-# - shell:
-#     - description: Running prerequisite install script
-#       command: sh prereqs.sh
+- clean: ['~']
 
 - shell:
     - description: Make fish the default shell (only if not default)
@@ -28,44 +24,16 @@
         fi
       stdin: true
 
-- shell:
-  - [git submodule update --init --recursive, Installing submodules]
-
-    # - description: Checking for existing bashrc
-    #   command:
-    #     'if [ -f ~/.bashrc ]; then
-    #      mv ~/.bashrc ~/.bashrc_backup;
-    #      echo "Found existing bashrc file, moved to ~/.bashrc_backup";
-    #      fi'
-
-    # - description: Making zsh the default shell
-    #   command: chsh -s $(which zsh)
-    #   stdin: true
-
-
 - link:
-    # ~/.bashrc: bashrc
     ~/.vim: vim
     ~/.vimrc: vimrc
     ~/.gitconfig:
       if: '[[ $(grep -i microsoft /proc/version) ]]'
       path: git/.gitconfig.wsl
     ~/.tmux.conf: tmux.conf
-    ~/.tmux/plugins/tpm:
-      create: true
-      path: tpm
-    # ~/.zshrc:
-    #   force: true
-    #   path: zshrc
-    # ~/.oh-my-zsh/custom/themes/powerlevel10k:
-    #   create: true
-    #   path: zsh/p10k
-    ~/.config/starship.toml:
-      path: shell/starship.toml
+    ~/.config/starship.toml: shell/starship.toml
     ~/.config/fish/config.fish:
-      create: true
       force: true
       path: shell/config.fish
-    ~/.config/fish/conf.d/abbr.fish:
-      create: true
-      path: shell/abbr.fish
+    ~/.config/fish/conf.d/00-env.fish: shell/env.fish
+    ~/.config/fish/conf.d/abbr.fish: shell/abbr.fish

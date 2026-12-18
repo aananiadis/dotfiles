@@ -1,6 +1,11 @@
 ## Usage
+1. Install [uv](https://docs.astral.sh/uv/) (dotbot runs via `uvx`)
 1. Clone to `~/.dotfiles`
-1. `./install`
+1. `./install` (`./install -n` for a dry run)
 
-### To update submodules to latest
-`git submodule update --remote`
+tmux plugins (tpm) bootstrap themselves on the first tmux start.
+
+## Layering
+Machine-specific fish config goes in `~/.config/fish/conf.d/` (e.g. `dd.fish`
+for work). It loads after `conf.d/00-env.fish` from this repo, so it can
+override PATH and env vars.
